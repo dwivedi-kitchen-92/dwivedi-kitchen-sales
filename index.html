@@ -2641,6 +2641,285 @@
         padding: 10px 12px;
         font-size: 0.84rem;
       }
+      /* =====================================================================
+         MODERN MINIMAL UI POLISH: Cards, Tabs, Search & Bottom Nav
+         ===================================================================== */
+      .list-search-input {
+        border-radius: 13px !important;
+        border: 1.5px solid rgba(15, 23, 42, 0.1) !important;
+        background: #ffffff !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .list-search-input:focus {
+        border-color: var(--brand-green) !important;
+        box-shadow: 0 0 0 3px rgba(18, 104, 63, 0.12) !important;
+      }
+
+      /* Sleek Segmented Filter & Grouping Tabs */
+      .order-filter-bar {
+        background: #eef2f0 !important;
+        padding: 4px !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(15, 23, 42, 0.06) !important;
+        gap: 4px !important;
+      }
+      .order-filter-btn {
+        border-radius: 10px !important;
+        padding: 8px 10px !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        color: #475569 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+      }
+      .order-filter-btn.active {
+        background: #ffffff !important;
+        color: var(--brand-green) !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+      }
+      .order-filter-btn .filter-badge {
+        font-size: 0.7rem !important;
+        font-weight: 800 !important;
+        padding: 1px 7px !important;
+        border-radius: 999px !important;
+        background: rgba(15, 23, 42, 0.07) !important;
+        color: #475569 !important;
+      }
+      .order-filter-btn.active .filter-badge {
+        background: rgba(18, 104, 63, 0.12) !important;
+        color: var(--brand-green) !important;
+      }
+      .tab-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+        flex: none;
+      }
+      .tab-dot.pending { background: #d97706; }
+      .tab-dot.paid { background: #16a34a; }
+
+      .view-tabs,
+      .grouping-tabs,
+      .purchase-view-tabs {
+        background: #eef2f0 !important;
+        padding: 4px !important;
+        border-radius: 13px !important;
+        border: 1px solid rgba(15, 23, 42, 0.06) !important;
+        gap: 4px !important;
+      }
+      .view-tabs button,
+      .grouping-tabs button,
+      .purchase-view-tabs button {
+        border-radius: 9px !important;
+        font-size: 0.78rem !important;
+        font-weight: 700 !important;
+        color: #64748b !important;
+        transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+      }
+      .view-tabs button.active,
+      .grouping-tabs button.active,
+      .purchase-view-tabs button.active {
+        background: #ffffff !important;
+        color: var(--brand-green) !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+      }
+
+      /* Minimal Modern Order & Purchase Cards */
+      details.order-record {
+        position: relative;
+        background: #ffffff !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+        border-radius: 15px !important;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+        margin-bottom: 10px !important;
+        overflow: hidden;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      details.order-record[open] {
+        border-color: rgba(18, 104, 63, 0.28) !important;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07) !important;
+      }
+      details.order-record.accent-upi {
+        border-left: 3.5px solid #16a34a !important;
+      }
+      details.order-record.accent-cash {
+        border-left: 3.5px solid #2563eb !important;
+      }
+      details.order-record.accent-pending {
+        border-left: 3.5px solid #d97706 !important;
+      }
+      details.order-record.accent-purchase {
+        border-left: 3.5px solid #0f766e !important;
+      }
+      details.order-record > summary.record-summary-v5 {
+        padding: 13px 14px !important;
+        list-style: none;
+        cursor: pointer;
+      }
+      details.order-record > summary.record-summary-v5::-webkit-details-marker {
+        display: none;
+      }
+
+      .min-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .min-card-title-wrap {
+        min-width: 0;
+        flex: 1;
+      }
+      .min-card-title {
+        display: block;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .min-card-sub {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #64748b;
+        margin-top: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .min-card-amount {
+        font-size: 1.02rem;
+        font-weight: 800;
+        color: #0f172a;
+        flex: none;
+        letter-spacing: -0.01em;
+      }
+      .min-card-items {
+        display: block;
+        font-size: 0.8rem;
+        color: #475569;
+        margin-top: 6px;
+        line-height: 1.35;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .min-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .min-card-meta-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .min-card-time {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #94a3b8;
+      }
+      .min-card-count-pill {
+        font-size: 0.69rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .min-card-meta-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+      }
+      .min-chevron {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #64748b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      }
+      details.order-record[open] .min-chevron {
+        transform: rotate(180deg);
+        background: rgba(18, 104, 63, 0.12);
+        color: var(--brand-green);
+      }
+      .min-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .min-status-pill.upi {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .min-status-pill.cash {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .min-status-pill.pending {
+        background: #fef3c7;
+        color: #b45309;
+      }
+      .min-detail-id {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #64748b;
+        background: #f1f5f9;
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        letter-spacing: 0.02em;
+      }
+      details.order-record .details {
+        border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+        background: #fafcfb;
+        padding: 12px 14px 14px !important;
+      }
+
+      /* Frosted-Glass Modern Bottom Navigation */
+      .bottom-nav {
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05) !important;
+      }
+      .bottom-nav button {
+        transition: color 0.16s ease, transform 0.12s ease !important;
+      }
+      .bottom-nav button:active {
+        transform: scale(0.94);
+      }
+      .bottom-nav button.active .nav-icon,
+      .bottom-nav button.active svg {
+        background: rgba(18, 104, 63, 0.11);
+        border-radius: 999px;
+        padding: 3px 12px;
+        box-sizing: content-box;
+      }
       @keyframes spin {
         to {
           transform: rotate(360deg);
@@ -3233,7 +3512,7 @@
               data-filter="pending"
               onclick="setOrderFilter('pending')"
             >
-              <span>🟡 Pending</span>
+              <span><span class="tab-dot pending"></span> Pending</span>
               <span class="filter-badge" id="count-filter-pending">0</span>
             </button>
             <button
@@ -3242,7 +3521,7 @@
               data-filter="paid"
               onclick="setOrderFilter('paid')"
             >
-              <span>🟢 Paid</span>
+              <span><span class="tab-dot paid"></span> Paid</span>
               <span class="filter-badge" id="count-filter-paid">0</span>
             </button>
           </div>
@@ -5477,19 +5756,36 @@
         const paymentStatus = String(order[12] || "Paid").trim();
         const paymentMode = String(order[13] || "Cash").trim();
         const isPending = paymentStatus.toLowerCase() === "pending";
-        const paymentBadge = isPending
-          ? `<span class="badge pending"><span class="dot-indicator dot-pending"></span> Pending</span>`
-          : `<span class="badge paid"><span class="dot-indicator dot-paid"></span> Paid</span>`;
-        const location = [
-          order[2],
+        const isCash = !isPending && paymentMode.toLowerCase() === "cash";
+        const statusType = isPending ? "pending" : isCash ? "cash" : "upi";
+        const statusLabel = isPending
+          ? "Pending"
+          : isCash
+            ? "Paid · Cash"
+            : "Paid · UPI";
+        const paymentBadge = `<span class="min-status-pill ${statusType}">${isPending ? "●" : "✓"} ${statusLabel}</span>`;
+        const compactLoc = [
           order[3] ? `Tower ${order[3]}` : "",
           order[4] ? `Flat ${order[4]}` : "",
         ]
           .filter(Boolean)
           .join(" · ");
+        const fullLocation = [order[2], compactLoc].filter(Boolean).join(" · ");
         const customer = order[7] ? escapeHtml(order[7]) : "";
         const phone = order[8] ? escapeHtml(order[8]) : "";
         const address = order[6] ? escapeHtml(order[6]) : "—";
+
+        const primaryTitle = compactLoc
+          ? `${escapeHtml(compactLoc)}${customer ? ` · ${customer}` : ""}`
+          : customer || escapeHtml(order[2] || "Local Delivery");
+        const societySub = order[2] && compactLoc ? escapeHtml(order[2]) : "";
+
+        const itemsPreview = lines.length
+          ? lines
+              .map((item) => `${String(item[2] || "Item").trim()} × ${item[3] || 1}`)
+              .join(", ")
+          : String(order[9] || "").trim();
+
         const detailCells = [
           customer
             ? `<div><div class="detail-label">Customer</div><div class="detail-value">${customer}</div></div>`
@@ -5497,10 +5793,10 @@
           phone
             ? `<div><div class="detail-label">Phone</div><div class="detail-value">${phone}</div></div>`
             : "",
-          location || order[6]
-            ? `<div style="grid-column:1/-1;"><div class="detail-label">Delivery Location</div><div class="detail-value">${escapeHtml(location)}${order[6] ? `, ${address}` : ""}</div></div>`
+          fullLocation || order[6]
+            ? `<div style="grid-column:1/-1;"><div class="detail-label">Delivery Location</div><div class="detail-value">${escapeHtml(fullLocation)}${order[6] ? `, ${address}` : ""}</div></div>`
             : "",
-          `<div><div class="detail-label">Payment Mode</div><div class="detail-value">${paymentStatus} · ${escapeHtml(paymentMode)}</div></div>`,
+          `<div><div class="detail-label">Payment</div><div class="detail-value">${statusLabel}</div></div>`,
         ]
           .filter(Boolean)
           .join("");
@@ -5508,25 +5804,33 @@
           ? `<div class="details-grid">${detailCells}</div>`
           : "";
         const itemsHtml = `<div class="item-lines"><div class="detail-label" style="margin-bottom:6px;">Items Summary</div>${lineHtml}<div class="item-line" style="margin-top:6px; padding-top:8px; border-top:1.5px solid var(--line); font-weight:700;"><span>Total Quantity: ${escapeHtml(order[10] || "")}</span><strong style="color:var(--brand-green);">₹${recordedTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong></div></div>`;
-        return `<details class="order-record">
+        const chevronSvg = `<span class="min-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>`;
+
+        return `<details class="order-record accent-${statusType}">
                 <summary class="record-summary-v5">
                     <span class="record-main-v5" style="display:block;">
-                        <span class="record-top">
-                            <span class="record-meta-left"><strong class="record-id">${escapeHtml(orderId)}</strong><span class="record-date">${escapeHtml(formatDateTimeForDisplay(order[1]))}</span></span>
-                            <strong class="amount">₹${recordedTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong>
-                        </span>
-                        <span class="record-customer-row">
-                            <span>
-                                ${customer ? `<strong class="customer">${customer}</strong>` : ""}
-                                <span class="location">${escapeHtml(location || "Local Delivery")}</span>
+                        <span class="min-card-top">
+                            <span class="min-card-title-wrap">
+                                <span class="min-card-title">${primaryTitle}</span>
+                                ${societySub ? `<span class="min-card-sub">${societySub}</span>` : ""}
                             </span>
-                            ${paymentBadge}
+                            <strong class="min-card-amount">₹${recordedTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong>
                         </span>
+                        ${itemsPreview ? `<span class="min-card-items">${escapeHtml(itemsPreview)}</span>` : ""}
                         ${mismatchWarning}
-                        <span class="tap-hint"><span>＋</span> View details & actions</span>
+                        <span class="min-card-footer">
+                            <span class="min-card-meta-left">
+                                <span class="min-card-time">${escapeHtml(formatDateTimeForDisplay(order[1]))}</span>
+                            </span>
+                            <span class="min-card-meta-right">
+                                ${paymentBadge}
+                                ${chevronSvg}
+                            </span>
+                        </span>
                     </span>
                 </summary>
                 <div class="details">
+                    <span class="min-detail-id">${escapeHtml(orderId)}</span>
                     ${detailRows}${itemsHtml}
                     <div class="record-actions">
                         ${
@@ -5544,7 +5848,7 @@
             </details>`;
       }
 
-      async function quickMarkPaid(orderId, mode = "UPI", btn = null) {
+            async function quickMarkPaid(orderId, mode = "UPI", btn = null) {
         const orderIndex = sheetData.Orders.findIndex(
           (row) => row[0] === orderId,
         );
@@ -6343,21 +6647,33 @@
                 )
                 .join("")
             : '<div style="color:var(--text-muted); font-size:0.8rem;">No item breakdown available.</div>';
-          return `<details class="order-record">
+          const itemCountLabel = items.length
+            ? `${items.length} ${items.length === 1 ? "item" : "items"}`
+            : "";
+          const chevronSvg = `<span class="min-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>`;
+          return `<details class="order-record accent-purchase">
                     <summary class="record-summary-v5">
                         <span class="record-main-v5" style="display:block;">
-                            <span class="record-top">
-                                <span class="record-meta-left"><strong class="record-id">${escapeHtml(purchaseId || "Purchase")}</strong><span class="record-date">${escapeHtml(formatDateTimeForDisplay(purchase[1]))}</span></span>
-                                <strong class="amount">₹${recordedTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong>
-                            </span>
-                            <span style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">
-                                🛍️ ${escapeHtml(names.join(" · ") || "Items")}
+                            <span class="min-card-top">
+                                <span class="min-card-title-wrap">
+                                    <span class="min-card-title">${escapeHtml(names.join(", ") || "Purchase")}</span>
+                                </span>
+                                <strong class="min-card-amount">₹${recordedTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong>
                             </span>
                             ${mismatchWarning}
-                            <span class="tap-hint"><span>＋</span> View item breakdown</span>
+                            <span class="min-card-footer">
+                                <span class="min-card-meta-left">
+                                    <span class="min-card-time">${escapeHtml(formatDateTimeForDisplay(purchase[1]))}</span>
+                                    ${itemCountLabel ? `<span class="min-card-count-pill">${itemCountLabel}</span>` : ""}
+                                </span>
+                                <span class="min-card-meta-right">
+                                    ${chevronSvg}
+                                </span>
+                            </span>
                         </span>
                     </summary>
                     <div class="details">
+                        <span class="min-detail-id">${escapeHtml(purchaseId || "Purchase")}</span>
                         <div class="detail-label" style="margin-bottom:6px;">Purchase Breakdown</div>
                         ${detailRows}
                         <div class="item-line" style="margin-top:6px; padding-top:8px; border-top:1.5px solid var(--line); font-weight:700;">
