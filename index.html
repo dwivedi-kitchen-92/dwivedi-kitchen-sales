@@ -497,7 +497,7 @@
       .location-group[open] {
         border-color: var(--line-strong);
       }
-      .location-group summary {
+      .location-group > summary {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -506,10 +506,10 @@
         list-style: none;
         user-select: none;
       }
-      .location-group summary::-webkit-details-marker {
+      .location-group > summary::-webkit-details-marker {
         display: none;
       }
-      .location-group summary::marker {
+      .location-group > summary::marker {
         content: "";
       }
       .location-group-meta {
@@ -3503,6 +3503,59 @@
         border-top: 1px solid rgba(15, 23, 42, 0.06);
       }
 
+    
+      /* === Search + Sort Row & Full-Width Nested Group Cards === */
+      .search-sort-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .search-sort-row .list-search-wrap {
+        flex: 1;
+        min-width: 0;
+        margin-bottom: 0 !important;
+      }
+      .sort-select-wrap {
+        position: relative;
+        flex: none;
+      }
+      .sort-select {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 44px;
+        min-width: 108px;
+        max-width: 124px;
+        margin: 0 !important;
+        padding: 0 28px 0 11px !important;
+        border-radius: 14px !important;
+        border: 1px solid var(--line-strong, #cbd5e1) !important;
+        background-color: #ffffff !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 15l5 5 5-5'/%3E%3Cpath d='M7 9l5-5 5 5'/%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 9px center !important;
+        font-size: 0.78rem !important;
+        font-weight: 700;
+        color: var(--text-primary);
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      }
+      .sort-select:focus {
+        outline: none;
+        border-color: var(--brand-green) !important;
+      }
+
+      /* Ensure nested Order/Purchase cards inside grouped views always span 100% width */
+      .location-group-orders .order-record > summary.record-summary-v5 {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box;
+      }
+      .location-group-orders .order-record .record-main-v5 {
+        display: block !important;
+        width: 100% !important;
+      }
+
     </style>
   </head>
   <body>
@@ -4071,36 +4124,53 @@
             </button>
           </div>
 
-          <div class="list-search-wrap">
-            <span class="list-search-icon" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
+          <div class="search-sort-row">
+            <div class="list-search-wrap">
+              <span class="list-search-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="order-search"
+                class="list-search-input"
+                placeholder="Search flat, tower, item..."
+                oninput="handleOrderSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="order-search-clear"
+                class="list-search-clear hidden"
+                aria-label="Clear order search"
+                onclick="clearOrderSearch()"
               >
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </span>
-            <input
-              type="search"
-              id="order-search"
-              class="list-search-input"
-              placeholder="Search flat, tower, item, or name..."
-              oninput="handleOrderSearch(this.value)"
-            />
-            <button
-              type="button"
-              id="order-search-clear"
-              class="list-search-clear hidden"
-              aria-label="Clear order search"
-              onclick="clearOrderSearch()"
-            >
-              ✕
-            </button>
+                ✕
+              </button>
+            </div>
+            <div class="sort-select-wrap">
+              <select
+                id="order-sort-select"
+                class="sort-select"
+                aria-label="Sort orders"
+                onchange="setOrderSort(this.value)"
+              >
+                <option value="date-desc">Newest</option>
+                <option value="date-asc">Oldest</option>
+                <option value="price-desc">₹ High–Low</option>
+                <option value="price-asc">₹ Low–High</option>
+                <option value="alpha-asc">A → Z</option>
+                <option value="alpha-desc">Z → A</option>
+              </select>
+            </div>
           </div>
 
           <!-- Modern Segmented Tabs for Orders Filtering -->
@@ -4303,36 +4373,53 @@
             </button>
           </div>
 
-          <div class="list-search-wrap">
-            <span class="list-search-icon" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
+          <div class="search-sort-row">
+            <div class="list-search-wrap">
+              <span class="list-search-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="purchase-search"
+                class="list-search-input"
+                placeholder="Search item or date..."
+                oninput="handlePurchaseSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="purchase-search-clear"
+                class="list-search-clear hidden"
+                aria-label="Clear purchase search"
+                onclick="clearPurchaseSearch()"
               >
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </span>
-            <input
-              type="search"
-              id="purchase-search"
-              class="list-search-input"
-              placeholder="Search item name or date..."
-              oninput="handlePurchaseSearch(this.value)"
-            />
-            <button
-              type="button"
-              id="purchase-search-clear"
-              class="list-search-clear hidden"
-              aria-label="Clear purchase search"
-              onclick="clearPurchaseSearch()"
-            >
-              ✕
-            </button>
+                ✕
+              </button>
+            </div>
+            <div class="sort-select-wrap">
+              <select
+                id="purchase-sort-select"
+                class="sort-select"
+                aria-label="Sort purchases"
+                onchange="setPurchaseSort(this.value)"
+              >
+                <option value="date-desc">Newest</option>
+                <option value="date-asc">Oldest</option>
+                <option value="price-desc">₹ High–Low</option>
+                <option value="price-asc">₹ Low–High</option>
+                <option value="alpha-asc">A → Z</option>
+                <option value="alpha-desc">Z → A</option>
+              </select>
+            </div>
           </div>
 
           <div class="purchase-cat-filter-bar" role="tablist" aria-label="Filter purchases by category">
@@ -5005,6 +5092,22 @@
       };
       let currentOrderGrouping = "none";
       let currentPurchaseGrouping = "none";
+      let currentOrderSort = "date-desc";
+      let currentPurchaseSort = "date-desc";
+
+      function money(value) {
+        return "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      }
+
+      function setOrderSort(mode) {
+        currentOrderSort = mode || "date-desc";
+        renderOrders();
+      }
+
+      function setPurchaseSort(mode) {
+        currentPurchaseSort = mode || "date-desc";
+        renderPurchases();
+      }
       let currentOrderFilter = "all";
       let currentOrderSearch = "";
       let currentPurchaseSearch = "";
@@ -6774,6 +6877,15 @@
         if (countPendingEl) countPendingEl.textContent = pendingCount;
         if (countPaidEl) countPaidEl.textContent = paidCount;
 
+        const getOrderTime = (order) => {
+          const d = parseSheetDate(order[1]);
+          return d ? d.getTime() : 0;
+        };
+        const getOrderAlpha = (order) =>
+          `${order[3] || ""} ${order[4] || ""} ${order[7] || ""} ${order[2] || ""}`
+            .trim()
+            .toLowerCase();
+
         const filteredOrders = allValidOrders
           .filter(({ order }) => {
             const status = String(order[12] || "Paid")
@@ -6784,6 +6896,9 @@
             if (currentOrderFilter === "paid" && status === "pending")
               return false;
             if (currentOrderSearch) {
+              const orderItemNames = sheetData.OrderItems
+                .filter((it) => it[1] === order[0])
+                .map((it) => it[2]);
               const haystack = [
                 order[0],
                 formatDateTimeForDisplay(order[1]),
@@ -6793,6 +6908,7 @@
                 order[7],
                 order[8],
                 order[9],
+                ...orderItemNames,
               ]
                 .join(" ")
                 .toLowerCase();
@@ -6800,7 +6916,19 @@
             }
             return true;
           })
-          .reverse();
+          .sort((a, b) => {
+            if (currentOrderSort === "date-asc")
+              return getOrderTime(a.order) - getOrderTime(b.order) || a.rowNumber - b.rowNumber;
+            if (currentOrderSort === "price-desc")
+              return (Number(b.order[11]) || 0) - (Number(a.order[11]) || 0) || b.rowNumber - a.rowNumber;
+            if (currentOrderSort === "price-asc")
+              return (Number(a.order[11]) || 0) - (Number(b.order[11]) || 0) || b.rowNumber - a.rowNumber;
+            if (currentOrderSort === "alpha-asc")
+              return getOrderAlpha(a.order).localeCompare(getOrderAlpha(b.order), "en", { numeric: true });
+            if (currentOrderSort === "alpha-desc")
+              return getOrderAlpha(b.order).localeCompare(getOrderAlpha(a.order), "en", { numeric: true });
+            return getOrderTime(b.order) - getOrderTime(a.order) || b.rowNumber - a.rowNumber;
+          });
 
         if (!filteredOrders.length) {
           container.innerHTML =
@@ -6849,14 +6977,28 @@
               else dateKey = dateLabel;
             }
             if (!dateGroups.has(dateKey)) {
-              dateGroups.set(dateKey, { key: dateKey, orders: [], total: 0 });
+              dateGroups.set(dateKey, {
+                key: dateKey,
+                ts: parsed ? parsed.getTime() : 0,
+                orders: [],
+                total: 0,
+              });
             }
             const g = dateGroups.get(dateKey);
             g.orders.push(order);
             g.total += Number(order[11]) || 0;
           });
 
-          container.innerHTML = [...dateGroups.values()]
+          const sortedDateGroups = [...dateGroups.values()].sort((a, b) => {
+            if (currentOrderSort === "date-asc") return a.ts - b.ts;
+            if (currentOrderSort === "price-desc") return b.total - a.total;
+            if (currentOrderSort === "price-asc") return a.total - b.total;
+            if (currentOrderSort === "alpha-asc") return a.key.localeCompare(b.key, "en", { numeric: true });
+            if (currentOrderSort === "alpha-desc") return b.key.localeCompare(a.key, "en", { numeric: true });
+            return b.ts - a.ts;
+          });
+
+          container.innerHTML = sortedDateGroups
             .map(
               (group) => `
                     <details class="location-group modern-group-card">
@@ -6889,12 +7031,25 @@
                 })
               : "Unknown month";
             if (!monthGroups.has(key))
-              monthGroups.set(key, { key, orders: [], total: 0 });
+              monthGroups.set(key, {
+                key,
+                ts: parsed ? new Date(parsed.getFullYear(), parsed.getMonth(), 1).getTime() : 0,
+                orders: [],
+                total: 0,
+              });
             const group = monthGroups.get(key);
             group.orders.push(order);
             group.total += Number(order[11]) || 0;
           });
-          container.innerHTML = [...monthGroups.values()]
+          const sortedMonthGroups = [...monthGroups.values()].sort((a, b) => {
+            if (currentOrderSort === "date-asc") return a.ts - b.ts;
+            if (currentOrderSort === "price-desc") return b.total - a.total;
+            if (currentOrderSort === "price-asc") return a.total - b.total;
+            if (currentOrderSort === "alpha-asc") return a.key.localeCompare(b.key, "en", { numeric: true });
+            if (currentOrderSort === "alpha-desc") return b.key.localeCompare(a.key, "en", { numeric: true });
+            return b.ts - a.ts;
+          });
+          container.innerHTML = sortedMonthGroups
             .map(
               (group) => `
                     <details class="location-group modern-group-card">
@@ -6937,7 +7092,17 @@
             group.total += Number(order[11]) || 0;
           });
 
-          container.innerHTML = [...groups.values()]
+          const sortedLocGroups = [...groups.values()].sort((a, b) => {
+            const labelA = `${a.tower} ${a.flat} ${a.society}`;
+            const labelB = `${b.tower} ${b.flat} ${b.society}`;
+            if (currentOrderSort === "price-desc") return b.total - a.total;
+            if (currentOrderSort === "price-asc") return a.total - b.total;
+            if (currentOrderSort === "alpha-asc") return labelA.localeCompare(labelB, "en", { numeric: true });
+            if (currentOrderSort === "alpha-desc") return labelB.localeCompare(labelA, "en", { numeric: true });
+            if (currentOrderSort === "date-asc") return a.orders.length - b.orders.length;
+            return b.total - a.total;
+          });
+          container.innerHTML = sortedLocGroups
             .map(
               (group) => `
                     <details class="location-group modern-group-card">
@@ -6997,9 +7162,14 @@
             }
           });
 
-          const sortedItems = [...itemMap.values()].sort(
-            (a, b) => b.totalQty - a.totalQty,
-          );
+          const sortedItems = [...itemMap.values()].sort((a, b) => {
+            if (currentOrderSort === "price-desc") return b.totalAmount - a.totalAmount;
+            if (currentOrderSort === "price-asc") return a.totalAmount - b.totalAmount;
+            if (currentOrderSort === "alpha-asc") return a.name.localeCompare(b.name, "en", { numeric: true });
+            if (currentOrderSort === "alpha-desc") return b.name.localeCompare(a.name, "en", { numeric: true });
+            if (currentOrderSort === "date-asc") return a.totalQty - b.totalQty;
+            return b.totalQty - a.totalQty;
+          });
           container.innerHTML = sortedItems
             .map(
               (group) => `
@@ -7487,8 +7657,33 @@
               .join(" ")
               .toLowerCase();
             return haystack.includes(currentPurchaseSearch);
-          })
-          .reverse();
+          });
+
+        const getPurTime = (entry) => {
+          const d = parseSheetDate(entry.purchase[1]);
+          return d ? d.getTime() : 0;
+        };
+        const getPurAmt = (entry) =>
+          entry.isFiltered && entry.items.length
+            ? entry.items.reduce((s, it) => s + (Number(it[4]) || 0), 0)
+            : Number(entry.purchase[2]) || 0;
+        const getPurAlpha = (entry) =>
+          entry.items
+            .map((it) => it[3])
+            .filter(Boolean)
+            .join(", ")
+            .toLowerCase();
+
+        rows.sort((a, b) => {
+          if (currentPurchaseSort === "date-asc") return getPurTime(a) - getPurTime(b);
+          if (currentPurchaseSort === "price-desc") return getPurAmt(b) - getPurAmt(a);
+          if (currentPurchaseSort === "price-asc") return getPurAmt(a) - getPurAmt(b);
+          if (currentPurchaseSort === "alpha-asc")
+            return getPurAlpha(a).localeCompare(getPurAlpha(b), "en", { numeric: true });
+          if (currentPurchaseSort === "alpha-desc")
+            return getPurAlpha(b).localeCompare(getPurAlpha(a), "en", { numeric: true });
+          return getPurTime(b) - getPurTime(a);
+        });
 
         if (!rows.length) {
           container.innerHTML =
@@ -7614,7 +7809,17 @@
               else key = dateLabel;
             }
           }
-          if (!groups.has(key)) groups.set(key, { key, entries: [], total: 0 });
+          if (!groups.has(key))
+            groups.set(key, {
+              key,
+              ts: parsed
+                ? currentPurchaseGrouping === "month"
+                  ? new Date(parsed.getFullYear(), parsed.getMonth(), 1).getTime()
+                  : parsed.getTime()
+                : 0,
+              entries: [],
+              total: 0,
+            });
           const group = groups.get(key);
           group.entries.push(entry);
           const entryAmt =
@@ -7623,7 +7828,17 @@
               : Number(entry.purchase[2]) || 0;
           group.total += entryAmt;
         });
-        container.innerHTML = [...groups.values()]
+        const sortedPurGroups = [...groups.values()].sort((a, b) => {
+          if (currentPurchaseSort === "date-asc") return a.ts - b.ts;
+          if (currentPurchaseSort === "price-desc") return b.total - a.total;
+          if (currentPurchaseSort === "price-asc") return a.total - b.total;
+          if (currentPurchaseSort === "alpha-asc")
+            return a.key.localeCompare(b.key, "en", { numeric: true });
+          if (currentPurchaseSort === "alpha-desc")
+            return b.key.localeCompare(a.key, "en", { numeric: true });
+          return b.ts - a.ts;
+        });
+        container.innerHTML = sortedPurGroups
           .map(
             (group) => `<details class="location-group modern-group-card">
                 <summary>
