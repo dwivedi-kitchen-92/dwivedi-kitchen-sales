@@ -2620,16 +2620,26 @@
         color: var(--text-muted);
         font-size: 0.82rem;
       }
-      .summary-foot-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+      .summary-foot-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
         width: 100%;
       }
-      .summary-foot-actions .btn {
+      .summary-foot-stack .btn {
         margin: 0 !important;
         width: 100%;
         justify-content: center;
+      }
+      .summary-foot-sub {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .summary-foot-sub .btn {
+        padding: 10px 12px;
+        font-size: 0.84rem;
       }
       @keyframes spin {
         to {
@@ -3821,21 +3831,31 @@
             <div id="daily-summary-content"></div>
           </div>
           <div class="edit-foot">
-            <div class="summary-foot-actions">
-              <button
-                type="button"
-                class="btn btn-secondary"
-                onclick="copyDailySummaryText()"
-              >
-                Copy Summary
-              </button>
+            <div class="summary-foot-stack">
               <button
                 type="button"
                 class="btn"
-                onclick="shareDailySummaryWhatsApp()"
+                id="btn-share-summary-img"
+                onclick="shareDailySummaryImage(this)"
               >
-                Share on WhatsApp
+                Share Summary Image
               </button>
+              <div class="summary-foot-sub">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="copyDailySummaryText()"
+                >
+                  Copy Text
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="shareDailySummaryWhatsApp()"
+                >
+                  WhatsApp Text
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -6704,6 +6724,7 @@
       // DAILY SUMMARY POP-UP MODAL
       // =====================================================================
       let currentDailySummaryText = "";
+      let currentDailySummaryData = null;
 
       function toLocalDateInputValue(date = new Date()) {
         const y = date.getFullYear();
@@ -7025,35 +7046,538 @@
           <div class="summary-list-card">${purchasesHtml}</div>
         `;
 
+        currentDailySummaryData = {
+          dateStr: dateStr || toLocalDateInputValue(),
+          displayDate,
+          totalOrders: dayOrders.length,
+          totalSales,
+          totalPurchases,
+          netBalance,
+          upiAmount,
+          upiCount,
+          cashAmount,
+          cashCount,
+          pendingAmount,
+          pendingCount,
+          orderBreakdown,
+          itemsList,
+          totalItemQty,
+          purchaseCards,
+        };
+
+        const statusEmoji = (t) =>
+          t === "pending" ? "🟡" : t === "cash" ? "🔵" : "🟢";
+
         const orderLinesText = orderBreakdown.length
           ? orderBreakdown
               .map(
                 (ord, idx) =>
-                  `${idx + 1}. ${ord.title} — ${money(ord.amount)} [${ord.statusLabel}]\n   ${ord.itemsSummary}`,
+                  `${idx + 1}. *${ord.title}* — *${money(ord.amount)}*\n` +
+                  `    ${ord.itemsSummary}\n` +
+                  `    ${statusEmoji(ord.statusType)} _${ord.statusLabel}${ord.timeLabel ? " · " + ord.timeLabel : ""}_`,
               )
-              .join("\n")
-          : "• None";
+              .join("\n\n")
+          : "_No orders recorded_";
 
         const purchaseLinesText = purchaseCards.length
           ? purchaseCards
-              .map((p) => `• ${p.title} — ${money(p.amount)}`)
+              .map((p) => `• ${p.title} — *${money(p.amount)}*`)
               .join("\n")
-          : "• None";
+          : "_No purchases recorded_";
 
         currentDailySummaryText =
-          `🍲 *Dwivedi Kitchen — Daily Summary*\n` +
-          `📅 *Date:* ${displayDate}\n` +
-          `━━━━━━━━━━━━━━━━━━━\n` +
-          `📦 *Total Orders:* ${dayOrders.length}\n` +
-          `💰 *Total Sales:* ${money(totalSales)}\n` +
-          `   • UPI Paid: ${money(upiAmount)} (${upiCount})\n` +
-          `   • Cash Paid: ${money(cashAmount)} (${cashCount})\n` +
-          `   • Pending: ${money(pendingAmount)} (${pendingCount})\n` +
-          `🛒 *Total Purchases:* ${money(totalPurchases)}\n` +
-          `📊 *Daily Net:* ${netBalance < 0 ? "-" : "+"}${money(Math.abs(netBalance))}\n` +
-          `━━━━━━━━━━━━━━━━━━━\n` +
-          `*Orders:*\n${orderLinesText}\n\n` +
-          `*Purchases:*\n${purchaseLinesText}`;
+          `*DWIVEDI KITCHEN*\n` +
+          `Daily Summary · ${displayDate}\n` +
+          `──────────────\n\n` +
+          `*OVERVIEW*\n` +
+          `Orders: *${dayOrders.length}*\n` +
+          `Sales: *${money(totalSales)}*\n` +
+          `Purchases: *${money(totalPurchases)}*\n` +
+          `Daily Net: *${netBalance < 0 ? "-" : "+"}${money(Math.abs(netBalance))}*\n\n` +
+          `*PAYMENTS*\n` +
+          `🟢 UPI Paid: *${money(upiAmount)}* (${upiCount})\n` +
+          `🔵 Cash Paid: *${money(cashAmount)}* (${cashCount})\n` +
+          `🟡 Pending: *${money(pendingAmount)}* (${pendingCount})\n\n` +
+          `──────────────\n` +
+          `*ORDERS (${orderBreakdown.length})*\n\n` +
+          `${orderLinesText}\n\n` +
+          `──────────────\n` +
+          `*PURCHASES (${purchaseCards.length})*\n` +
+          `${purchaseLinesText}`;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function wrapCanvasText(ctx, textStr, maxWidth) {
+        const words = String(textStr || "").split(/\s+/);
+        const lines = [];
+        let line = "";
+        for (const word of words) {
+          const test = line ? line + " " + word : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : [""];
+      }
+
+      function generateDailySummaryPngBlob(data) {
+        return new Promise((resolve, reject) => {
+          try {
+            const W = 840;
+            const PAD = 36;
+            const INNER_W = W - PAD * 2;
+            const SCALE = 2;
+            const FONT =
+              '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const money = (v) =>
+              "₹" +
+              Number(v || 0).toLocaleString("en-IN", {
+                maximumFractionDigits: 2,
+              });
+
+            // Measure wrapped heights first
+            const measCanvas = document.createElement("canvas");
+            const mctx = measCanvas.getContext("2d");
+
+            mctx.font = `500 20px ${FONT}`;
+            const orderLayouts = (data.orderBreakdown || []).map((ord) => {
+              const itemLines = wrapCanvasText(
+                mctx,
+                ord.itemsSummary,
+                INNER_W - 44,
+              );
+              const h = 42 + itemLines.length * 26 + 34;
+              return { ...ord, itemLines, h };
+            });
+
+            mctx.font = `600 20px ${FONT}`;
+            const purchaseLayouts = (data.purchaseCards || []).map((p) => {
+              const nameLines = wrapCanvasText(mctx, p.title, INNER_W - 180);
+              const h = Math.max(54, nameLines.length * 26 + 26);
+              return { ...p, nameLines, h };
+            });
+
+            const ordersBlockH = orderLayouts.length
+              ? orderLayouts.reduce((s, o) => s + o.h + 12, 0) - 12
+              : 62;
+            const purchasesBlockH = purchaseLayouts.length
+              ? purchaseLayouts.reduce((s, p) => s + p.h, 0)
+              : 62;
+
+            // Total vertical height
+            const headerH = 228;
+            const payBoxH = 148;
+            const totalH =
+              PAD +
+              headerH +
+              26 +
+              30 +
+              payBoxH +
+              30 +
+              34 +
+              ordersBlockH +
+              30 +
+              34 +
+              purchasesBlockH +
+              58 +
+              PAD;
+
+            const canvas = document.createElement("canvas");
+            canvas.width = W * SCALE;
+            canvas.height = totalH * SCALE;
+            const ctx = canvas.getContext("2d");
+            ctx.scale(SCALE, SCALE);
+
+            // Background
+            ctx.fillStyle = "#f4f7f5";
+            ctx.fillRect(0, 0, W, totalH);
+
+            let y = PAD;
+
+            // 1. Hero Header Card
+            const isNeg = data.netBalance < 0;
+            const heroGrad = ctx.createLinearGradient(PAD, y, W - PAD, y + headerH);
+            if (isNeg) {
+              heroGrad.addColorStop(0, "#b91c1c");
+              heroGrad.addColorStop(1, "#7f1d1d");
+            } else {
+              heroGrad.addColorStop(0, "#12683f");
+              heroGrad.addColorStop(1, "#0b462a");
+            }
+            drawRoundedRect(ctx, PAD, y, INNER_W, headerH, 24);
+            ctx.fillStyle = heroGrad;
+            ctx.fill();
+
+            // Brand Title + Date Pill
+            ctx.fillStyle = "rgba(255,255,255,0.88)";
+            ctx.font = `800 18px ${FONT}`;
+            ctx.textAlign = "left";
+            ctx.fillText("DWIVEDI KITCHEN · DAILY SUMMARY", PAD + 26, y + 40);
+
+            ctx.font = `700 17px ${FONT}`;
+            const dateTextW = ctx.measureText(data.displayDate).width;
+            const pillW = dateTextW + 26;
+            drawRoundedRect(ctx, W - PAD - 26 - pillW, y + 18, pillW, 32, 16);
+            ctx.fillStyle = "rgba(255,255,255,0.18)";
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.fillText(
+              data.displayDate,
+              W - PAD - 26 - pillW / 2,
+              y + 40,
+            );
+
+            // Hero Net Amount
+            ctx.textAlign = "left";
+            ctx.fillStyle = "rgba(255,255,255,0.78)";
+            ctx.font = `600 16px ${FONT}`;
+            ctx.fillText("DAILY NET BALANCE", PAD + 26, y + 76);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `800 48px ${FONT}`;
+            const netStr = `${isNeg ? "−" : "+"}${money(Math.abs(data.netBalance))}`;
+            ctx.fillText(netStr, PAD + 26, y + 128);
+
+            // Divider inside hero
+            ctx.fillStyle = "rgba(255,255,255,0.18)";
+            ctx.fillRect(PAD + 26, y + 148, INNER_W - 52, 1.5);
+
+            // 3-col KPI strip inside hero
+            const kpis = [
+              { label: "ORDERS", val: String(data.totalOrders) },
+              { label: "TOTAL SALES", val: money(data.totalSales) },
+              { label: "PURCHASES", val: money(data.totalPurchases) },
+            ];
+            const kpiColW = (INNER_W - 52) / 3;
+            kpis.forEach((k, idx) => {
+              const kx = PAD + 26 + idx * kpiColW;
+              ctx.fillStyle = "rgba(255,255,255,0.78)";
+              ctx.font = `700 14px ${FONT}`;
+              ctx.fillText(k.label, kx, y + 178);
+              ctx.fillStyle = "#ffffff";
+              ctx.font = `800 24px ${FONT}`;
+              ctx.fillText(k.val, kx, y + 208);
+            });
+
+            y += headerH + 26;
+
+            // 2. Payment Breakdown
+            ctx.fillStyle = "#64748b";
+            ctx.font = `800 16px ${FONT}`;
+            ctx.textAlign = "left";
+            ctx.fillText("PAYMENT BREAKDOWN", PAD + 4, y + 16);
+            y += 30;
+
+            drawRoundedRect(ctx, PAD, y, INNER_W, payBoxH, 18);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Progress bar
+            const barX = PAD + 20;
+            const barY = y + 18;
+            const barW = INNER_W - 40;
+            const barH = 10;
+            drawRoundedRect(ctx, barX, barY, barW, barH, 5);
+            ctx.fillStyle = "#e5e7eb";
+            ctx.fill();
+
+            if (data.totalSales > 0) {
+              ctx.save();
+              drawRoundedRect(ctx, barX, barY, barW, barH, 5);
+              ctx.clip();
+              let bx = barX;
+              const segs = [
+                { amt: data.upiAmount, color: "#16a34a" },
+                { amt: data.cashAmount, color: "#2563eb" },
+                { amt: data.pendingAmount, color: "#d97706" },
+              ];
+              segs.forEach((sg) => {
+                const sw = (sg.amt / data.totalSales) * barW;
+                if (sw > 0) {
+                  ctx.fillStyle = sg.color;
+                  ctx.fillRect(bx, barY, sw, barH);
+                  bx += sw;
+                }
+              });
+              ctx.restore();
+            }
+
+            // 3 payment cards
+            const payCards = [
+              {
+                label: "UPI Paid",
+                amt: money(data.upiAmount),
+                cnt: `${data.upiCount} ${data.upiCount === 1 ? "order" : "orders"}`,
+                bg: "#f0fdf4",
+                border: "#bbf7d0",
+                accent: "#15803d",
+              },
+              {
+                label: "Cash Paid",
+                amt: money(data.cashAmount),
+                cnt: `${data.cashCount} ${data.cashCount === 1 ? "order" : "orders"}`,
+                bg: "#eff6ff",
+                border: "#bfdbfe",
+                accent: "#1d4ed8",
+              },
+              {
+                label: "Pending",
+                amt: money(data.pendingAmount),
+                cnt: `${data.pendingCount} ${data.pendingCount === 1 ? "order" : "orders"}`,
+                bg: "#fffbeb",
+                border: "#fde68a",
+                accent: "#b45309",
+              },
+            ];
+            const pGap = 12;
+            const pCardW = (INNER_W - 40 - pGap * 2) / 3;
+            const pCardY = y + 40;
+            payCards.forEach((pc, i) => {
+              const px = PAD + 20 + i * (pCardW + pGap);
+              drawRoundedRect(ctx, px, pCardY, pCardW, 90, 14);
+              ctx.fillStyle = pc.bg;
+              ctx.fill();
+              ctx.strokeStyle = pc.border;
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+
+              ctx.textAlign = "center";
+              ctx.fillStyle = pc.accent;
+              ctx.font = `700 15px ${FONT}`;
+              ctx.fillText(pc.label, px + pCardW / 2, pCardY + 26);
+
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `800 24px ${FONT}`;
+              ctx.fillText(pc.amt, px + pCardW / 2, pCardY + 56);
+
+              ctx.fillStyle = "#64748b";
+              ctx.font = `600 14px ${FONT}`;
+              ctx.fillText(pc.cnt, px + pCardW / 2, pCardY + 78);
+            });
+
+            y += payBoxH + 30;
+
+            // 3. Orders Breakdown
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#64748b";
+            ctx.font = `800 16px ${FONT}`;
+            ctx.fillText(`ORDERS BREAKDOWN (${orderLayouts.length})`, PAD + 4, y + 18);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#12683f";
+            ctx.font = `800 18px ${FONT}`;
+            ctx.fillText(money(data.totalSales), W - PAD - 4, y + 18);
+            y += 34;
+
+            if (!orderLayouts.length) {
+              drawRoundedRect(ctx, PAD, y, INNER_W, 62, 16);
+              ctx.fillStyle = "#ffffff";
+              ctx.fill();
+              ctx.strokeStyle = "#e2e8f0";
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.textAlign = "center";
+              ctx.fillStyle = "#64748b";
+              ctx.font = `500 18px ${FONT}`;
+              ctx.fillText("No orders recorded for this date.", W / 2, y + 38);
+              y += 62;
+            } else {
+              orderLayouts.forEach((ord, idx) => {
+                drawRoundedRect(ctx, PAD, y, INNER_W, ord.h, 16);
+                ctx.fillStyle = "#ffffff";
+                ctx.fill();
+                ctx.strokeStyle = "#e2e8f0";
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Left accent bar
+                const accentCol =
+                  ord.statusType === "pending"
+                    ? "#d97706"
+                    : ord.statusType === "cash"
+                      ? "#2563eb"
+                      : "#16a34a";
+                drawRoundedRect(ctx, PAD, y, 6, ord.h, 3);
+                ctx.fillStyle = accentCol;
+                ctx.fill();
+
+                // Location + Amount
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `700 20px ${FONT}`;
+                ctx.fillText(ord.title, PAD + 22, y + 30);
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `800 22px ${FONT}`;
+                ctx.fillText(money(ord.amount), W - PAD - 20, y + 30);
+
+                // Items lines
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#475569";
+                ctx.font = `500 18px ${FONT}`;
+                ord.itemLines.forEach((ln, li) => {
+                  ctx.fillText(ln, PAD + 22, y + 58 + li * 26);
+                });
+
+                // Footer row: time + status badge
+                const metaY = y + ord.h - 14;
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = `600 15px ${FONT}`;
+                ctx.fillText(ord.timeLabel || "", PAD + 22, metaY);
+
+                const badgeText = `${ord.statusType === "pending" ? "●" : "✓"} ${ord.statusLabel}`;
+                ctx.font = `700 14px ${FONT}`;
+                const btw = ctx.measureText(badgeText).width + 20;
+                const bx = W - PAD - 20 - btw;
+                const by = metaY - 19;
+                drawRoundedRect(ctx, bx, by, btw, 26, 13);
+                ctx.fillStyle =
+                  ord.statusType === "pending"
+                    ? "#fef3c7"
+                    : ord.statusType === "cash"
+                      ? "#dbeafe"
+                      : "#dcfce7";
+                ctx.fill();
+                ctx.fillStyle =
+                  ord.statusType === "pending"
+                    ? "#b45309"
+                    : ord.statusType === "cash"
+                      ? "#1d4ed8"
+                      : "#15803d";
+                ctx.textAlign = "center";
+                ctx.fillText(badgeText, bx + btw / 2, metaY - 1);
+
+                y += ord.h + (idx < orderLayouts.length - 1 ? 12 : 0);
+              });
+            }
+
+            y += 30;
+
+            // 4. Purchases Breakdown
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#64748b";
+            ctx.font = `800 16px ${FONT}`;
+            ctx.fillText(`PURCHASES (${purchaseLayouts.length})`, PAD + 4, y + 18);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#12683f";
+            ctx.font = `800 18px ${FONT}`;
+            ctx.fillText(money(data.totalPurchases), W - PAD - 4, y + 18);
+            y += 34;
+
+            drawRoundedRect(ctx, PAD, y, INNER_W, purchasesBlockH, 16);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            if (!purchaseLayouts.length) {
+              ctx.textAlign = "center";
+              ctx.fillStyle = "#64748b";
+              ctx.font = `500 18px ${FONT}`;
+              ctx.fillText("No purchases recorded for this date.", W / 2, y + 38);
+              y += 62;
+            } else {
+              let py = y;
+              purchaseLayouts.forEach((p, idx) => {
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `600 19px ${FONT}`;
+                p.nameLines.forEach((ln, li) => {
+                  ctx.fillText(ln, PAD + 22, py + 28 + li * 26);
+                });
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `800 20px ${FONT}`;
+                ctx.fillText(money(p.amount), W - PAD - 22, py + 28);
+
+                if (idx < purchaseLayouts.length - 1) {
+                  ctx.fillStyle = "#e2e8f0";
+                  ctx.fillRect(PAD + 20, py + p.h - 1, INNER_W - 40, 1);
+                }
+                py += p.h;
+              });
+              y = py;
+            }
+
+            // 5. Branded Footer
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = `600 15px ${FONT}`;
+            ctx.fillText(
+              "Dwivedi Kitchen  ·  Ghar jaisa swad, har roz",
+              W / 2,
+              y + 42,
+            );
+
+            canvas.toBlob(
+              (blob) => {
+                if (blob) resolve(blob);
+                else reject(new Error("Could not generate summary image"));
+              },
+              "image/png",
+              1.0,
+            );
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function shareDailySummaryImage(btn) {
+        if (!currentDailySummaryData) return;
+        setSaveButtonBusy(btn, true, "Creating image…", "Share Summary Image");
+        try {
+          const blob = await generateDailySummaryPngBlob(currentDailySummaryData);
+          const fileName = `Dwivedi-Kitchen-Summary-${currentDailySummaryData.dateStr}.png`;
+          const file = new File([blob], fileName, { type: "image/png" });
+
+          if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [file] })
+          ) {
+            await navigator.share({
+              files: [file],
+              title: `Dwivedi Kitchen — Daily Summary (${currentDailySummaryData.displayDate})`,
+            });
+            showMessage("Summary image ready to share!");
+          } else {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showMessage("Summary image downloaded! Share it on WhatsApp.");
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          showMessage("Could not share image: " + (err.message || err), true);
+        } finally {
+          setSaveButtonBusy(btn, false, "Creating image…", "Share Summary Image");
+        }
       }
 
       async function copyDailySummaryText() {
@@ -7074,7 +7598,7 @@
         );
       }
 
-      function triggerPWAInstall() {
+            function triggerPWAInstall() {
         if (deferredPWAInstallPrompt) {
           deferredPWAInstallPrompt.prompt();
           deferredPWAInstallPrompt.userChoice.then((choice) => {
