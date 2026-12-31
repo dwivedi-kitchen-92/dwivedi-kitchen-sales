@@ -3226,6 +3226,283 @@
           transform: rotate(360deg);
         }
       }
+    
+      /* === UX Polish: Modals, Purchase Cards, Grouping Tabs & Modern Group Cards === */
+
+      /* 1. Home Net Cards: crisp single Bus. + Shared footer row */
+      .net-cat-breakdown {
+        margin-top: 8px;
+        padding-top: 7px;
+      }
+
+      /* 2. Edit Order Modal: clean 2-row rounded item card (zero digit truncation) */
+      .edit-item-row-order {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        background: #f8faf9;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px !important;
+        margin-bottom: 10px !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+      }
+      .edit-order-row-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 38px;
+        gap: 8px;
+        align-items: center;
+        width: 100%;
+      }
+      .edit-order-row-top select {
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        margin: 0 !important;
+        padding: 0 32px 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line-strong, #cbd5e1);
+        background-color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .edit-order-row-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .edit-mini-field {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin: 0 !important;
+        min-width: 0;
+      }
+      .edit-mini-field span {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding-left: 2px;
+      }
+      .edit-mini-field input {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+        margin: 0 !important;
+        padding: 6px 11px !important;
+        border-radius: 10px !important;
+        border: 1px solid var(--line-strong, #cbd5e1) !important;
+        background: #ffffff !important;
+        font-size: 0.9rem !important;
+        font-weight: 600;
+        color: var(--text-primary);
+        box-sizing: border-box;
+      }
+
+      /* 3. Edit Purchase Modal: matching rounded item card with uniform inputs */
+      .edit-item-row-purchase {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        background: #f8faf9;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 12px;
+        padding: 10px !important;
+        margin-bottom: 10px !important;
+      }
+      .edit-item-row-purchase-top {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 88px 38px !important;
+        gap: 8px !important;
+        align-items: center;
+        width: 100%;
+      }
+      .edit-item-row-purchase-top input[type="text"],
+      .edit-item-row-purchase-top input[type="number"] {
+        width: 100%;
+        min-width: 0;
+        height: 40px !important;
+        margin: 0 !important;
+        padding: 8px 11px !important;
+        border-radius: 10px !important;
+        border: 1px solid var(--line-strong, #cbd5e1) !important;
+        background: #ffffff !important;
+        font-size: 0.88rem !important;
+        font-weight: 500;
+        color: var(--text-primary);
+        box-sizing: border-box;
+      }
+      .edit-item-row-purchase-top input[type="number"] {
+        font-weight: 700;
+        text-align: right;
+      }
+      .edit-item-row-order .icon-btn.delete,
+      .edit-item-row-purchase .icon-btn.delete {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        flex: none;
+      }
+
+      /* 4. Purchase Card 3-Category Row: zero footer squishing */
+      .pur-card-cats-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 5px;
+      }
+      .min-card-meta-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: nowrap;
+        min-width: 0;
+      }
+      .min-card-time,
+      .min-card-count-pill {
+        white-space: nowrap !important;
+        flex: none;
+      }
+
+      /* 5. Grouping Tab Bars (Orders & Purchases): crisp fit with zero clipping */
+      .orders-group-bar {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+        padding: 4px !important;
+        overflow: hidden !important;
+        background: #edf1ee;
+        border-radius: 12px;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+      }
+      .orders-group-bar .group-pill {
+        min-width: 0 !important;
+        min-height: 34px !important;
+        padding: 6px 3px !important;
+        font-size: 0.75rem !important;
+        font-weight: 700;
+        border-radius: 9px !important;
+        gap: 3px !important;
+      }
+      .orders-group-bar .group-pill svg {
+        display: none;
+      }
+      @media (min-width: 440px) {
+        .orders-group-bar .group-pill svg {
+          display: inline-block;
+        }
+        .orders-group-bar .group-pill {
+          font-size: 0.79rem !important;
+        }
+      }
+      .purchase-group-bar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        padding: 4px !important;
+        overflow: hidden !important;
+        background: #edf1ee;
+        border-radius: 12px;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+      }
+      .purchase-group-bar .group-pill {
+        min-width: 0 !important;
+        min-height: 34px !important;
+        padding: 6px 8px !important;
+        font-size: 0.78rem !important;
+        font-weight: 700;
+        border-radius: 9px !important;
+      }
+      .orders-group-bar .group-pill.active,
+      .purchase-group-bar .group-pill.active {
+        background: #ffffff !important;
+        color: var(--brand-green) !important;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1) !important;
+      }
+
+      /* 6. Modern Grouped Cards (Date / Month / Location / Items) */
+      .location-group.modern-group-card {
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 14px;
+        margin-bottom: 9px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        overflow: hidden;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .location-group.modern-group-card[open] {
+        border-color: rgba(15, 107, 62, 0.28);
+        box-shadow: 0 4px 14px rgba(15, 107, 62, 0.07);
+      }
+      .location-group.modern-group-card > summary {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        padding: 13px 14px !important;
+        cursor: pointer;
+        list-style: none;
+      }
+      .location-group.modern-group-card > summary .mg-left {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        flex: 1;
+      }
+      .location-group.modern-group-card > summary .mg-title {
+        font-size: 0.93rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .location-group.modern-group-card > summary .mg-sub {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .location-group.modern-group-card > summary .mg-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+      }
+      .location-group.modern-group-card > summary .mg-amount {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--brand-green);
+        white-space: nowrap;
+      }
+      .location-group.modern-group-card > summary .modern-chevron {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: #f1f5f3;
+        color: var(--text-secondary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+      .location-group.modern-group-card[open] > summary .modern-chevron {
+        transform: rotate(180deg);
+        background: #e6f4ec;
+        color: var(--brand-green);
+      }
+      .location-group.modern-group-card > .location-group-orders {
+        padding: 10px 10px 12px !important;
+        background: #f7f9f7;
+        border-top: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
     </style>
   </head>
   <body>
@@ -3380,9 +3657,7 @@
               <p id="lifetime-net">₹0</p>
               <small>Overall (all purchases)</small>
               <div class="net-cat-breakdown">
-                <div class="net-cat-row"><span>Business only</span><strong id="lifetime-net-business">₹0</strong></div>
                 <div class="net-cat-row"><span>Bus. + Shared</span><strong id="lifetime-net-kitchen">₹0</strong></div>
-                <div class="net-cat-row"><span>Personal spend</span><strong id="lifetime-spend-personal">₹0</strong></div>
               </div>
             </div>
             <div class="net-highlight-card month-net-card">
@@ -3390,9 +3665,7 @@
               <p id="pending-sales">₹0</p>
               <small id="current-month-label">Overall (all purchases)</small>
               <div class="net-cat-breakdown">
-                <div class="net-cat-row"><span>Business only</span><strong id="month-net-business">₹0</strong></div>
                 <div class="net-cat-row"><span>Bus. + Shared</span><strong id="month-net-kitchen">₹0</strong></div>
-                <div class="net-cat-row"><span>Personal spend</span><strong id="month-spend-personal">₹0</strong></div>
               </div>
             </div>
           </div>
@@ -5199,8 +5472,8 @@
           const cat = normalizePurchaseCategory(item.category);
           return `<div class="edit-item-row edit-item-row-purchase">
                     <div class="edit-item-row-purchase-top">
-                      <input data-item-name value="${escapeHtml(item.name || "")}" aria-label="Item name" placeholder="Purchase item" oninput="autoAssignPurchaseCategory(this)">
-                      <input data-item-price type="number" min="0" step="0.01" value="${escapeHtml(item.price ?? "")}" aria-label="Price" placeholder="Price ₹" oninput="updateEditorTotals()">
+                      <input type="text" data-item-name value="${escapeHtml(item.name || "")}" aria-label="Item name" placeholder="Item name" oninput="autoAssignPurchaseCategory(this)">
+                      <input type="number" data-item-price min="0" step="0.01" value="${escapeHtml(item.price ?? "")}" aria-label="Price" placeholder="₹0" oninput="updateEditorTotals()">
                       <button type="button" class="icon-btn delete" onclick="removeEditorItem(this)" aria-label="Remove item">×</button>
                     </div>
                     ${renderPurchaseCategoryPillsHtml(cat)}
@@ -5208,18 +5481,27 @@
         }
         const menuItems = (sheetData.Menu || []).filter((menuItem) => menuItem && menuItem[0]);
         const matchedItem = menuItems.find((menuItem) => String(menuItem[1]).trim() === String(item.name || "").trim());
-        const selectedValue = matchedItem ? String(matchedItem[0]) : (item.name ? "__legacy__" : "");
         const options = menuItems.map((menuItem) => `<option value="${escapeHtml(menuItem[0])}" data-name="${escapeHtml(menuItem[1])}" data-price="${escapeHtml(menuItem[3] ?? "")}" ${matchedItem && String(menuItem[0]) === String(matchedItem[0]) ? "selected" : ""}>${escapeHtml(menuItem[1])} — ₹${escapeHtml(menuItem[3] ?? 0)}</option>`).join("");
         return `<div class="edit-item-row edit-item-row-order">
-                <select data-item-menu aria-label="Choose menu item" onchange="handleEditorMenuChange(this)">
-                    <option value="">Choose item from menu</option>
-                    ${options}
-                    ${item.name && !matchedItem ? `<option value="__legacy__" selected>${escapeHtml(item.name)} (existing item)</option>` : ""}
-                </select>
+                <div class="edit-order-row-top">
+                    <select data-item-menu aria-label="Choose menu item" onchange="handleEditorMenuChange(this)">
+                        <option value="">Choose item from menu</option>
+                        ${options}
+                        ${item.name && !matchedItem ? `<option value="__legacy__" selected>${escapeHtml(item.name)} (existing item)</option>` : ""}
+                    </select>
+                    <button type="button" class="icon-btn delete" onclick="removeEditorItem(this)" aria-label="Remove item">×</button>
+                </div>
                 <input data-item-name type="hidden" value="${escapeHtml(item.name || "")}">
-                <input data-item-qty type="number" min="1" step="1" value="${escapeHtml(item.qty ?? 1)}" aria-label="Quantity" placeholder="Qty" oninput="updateEditorTotals()">
-                <input data-item-price type="number" min="0" step="0.01" value="${escapeHtml(item.price ?? "")}" aria-label="Unit price" placeholder="Price ₹" oninput="updateEditorTotals()">
-                <button type="button" class="icon-btn delete" onclick="removeEditorItem(this)" aria-label="Remove item">×</button>
+                <div class="edit-order-row-bottom">
+                    <label class="edit-mini-field">
+                        <span>Qty</span>
+                        <input data-item-qty type="number" min="1" step="1" value="${escapeHtml(item.qty ?? 1)}" aria-label="Quantity" placeholder="1" oninput="updateEditorTotals()">
+                    </label>
+                    <label class="edit-mini-field">
+                        <span>Unit Price (₹)</span>
+                        <input data-item-price type="number" min="0" step="0.01" value="${escapeHtml(item.price ?? "")}" aria-label="Unit price" placeholder="0" oninput="updateEditorTotals()">
+                    </label>
+                </div>
             </div>`;
       }
 
@@ -5804,19 +6086,14 @@
           if (el) el.textContent = money(val);
         };
 
-        setSignedEl("lifetime-net-business", lifetimeSales - lifeCat.Business);
         setSignedEl(
           "lifetime-net-kitchen",
           lifetimeSales - (lifeCat.Business + lifeCat.Shared),
         );
-        setPlainEl("lifetime-spend-personal", lifeCat.Personal);
-
-        setSignedEl("month-net-business", monthSales - monthCat.Business);
         setSignedEl(
           "month-net-kitchen",
           monthSales - (monthCat.Business + monthCat.Shared),
         );
-        setPlainEl("month-spend-personal", monthCat.Personal);
 
         setPlainEl("home-cat-business", monthCat.Business);
         setPlainEl("home-cat-shared", monthCat.Shared);
@@ -6568,7 +6845,7 @@
               });
               if (diffDays === 0) dateKey = `Today · ${dateLabel}`;
               else if (diffDays === 1)
-                dateKey = `Kal (Yesterday) · ${dateLabel}`;
+                dateKey = `Yesterday · ${dateLabel}`;
               else dateKey = dateLabel;
             }
             if (!dateGroups.has(dateKey)) {
@@ -6582,13 +6859,16 @@
           container.innerHTML = [...dateGroups.values()]
             .map(
               (group) => `
-                    <details class="location-group">
+                    <details class="location-group modern-group-card">
                         <summary>
-                            <span>
-                                <strong>📅 ${escapeHtml(group.key)}</strong>
-                                <span class="location-group-meta">${group.orders.length} order${group.orders.length === 1 ? "" : "s"} · Total sales ${money(group.total)}</span>
-                            </span>
-                            <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            <div class="mg-left">
+                                <strong class="mg-title">${escapeHtml(group.key)}</strong>
+                                <span class="mg-sub">${group.orders.length} order${group.orders.length === 1 ? "" : "s"}</span>
+                            </div>
+                            <div class="mg-right">
+                                <strong class="mg-amount">${money(group.total)}</strong>
+                                <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            </div>
                         </summary>
                         <div class="location-group-orders">${group.orders.map(renderSingleOrderCard).join("")}</div>
                     </details>
@@ -6617,13 +6897,16 @@
           container.innerHTML = [...monthGroups.values()]
             .map(
               (group) => `
-                    <details class="location-group">
+                    <details class="location-group modern-group-card">
                         <summary>
-                            <span>
-                                <strong>🗓️ ${escapeHtml(group.key)}</strong>
-                                <span class="location-group-meta">${group.orders.length} orders · Total sales ${money(group.total)}</span>
-                            </span>
-                            <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            <div class="mg-left">
+                                <strong class="mg-title">${escapeHtml(group.key)}</strong>
+                                <span class="mg-sub">${group.orders.length} order${group.orders.length === 1 ? "" : "s"}</span>
+                            </div>
+                            <div class="mg-right">
+                                <strong class="mg-amount">${money(group.total)}</strong>
+                                <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            </div>
                         </summary>
                         <div class="location-group-orders">${group.orders.map(renderSingleOrderCard).join("")}</div>
                     </details>`,
@@ -6657,13 +6940,16 @@
           container.innerHTML = [...groups.values()]
             .map(
               (group) => `
-                    <details class="location-group">
+                    <details class="location-group modern-group-card">
                         <summary>
-                            <span>
-                                <strong>📍 ${escapeHtml(group.society)} · Tower ${escapeHtml(group.tower)} · Flat ${escapeHtml(group.flat)}</strong>
-                                <span class="location-group-meta">${group.orders.length} order${group.orders.length === 1 ? "" : "s"} · Total sales ${money(group.total)}</span>
-                            </span>
-                            <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            <div class="mg-left">
+                                <strong class="mg-title">Tower ${escapeHtml(group.tower)} · Flat ${escapeHtml(group.flat)}</strong>
+                                <span class="mg-sub">${escapeHtml(group.society)} · ${group.orders.length} order${group.orders.length === 1 ? "" : "s"}</span>
+                            </div>
+                            <div class="mg-right">
+                                <strong class="mg-amount">${money(group.total)}</strong>
+                                <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            </div>
                         </summary>
                         <div class="location-group-orders">${group.orders.map(renderSingleOrderCard).join("")}</div>
                     </details>
@@ -6717,13 +7003,16 @@
           container.innerHTML = sortedItems
             .map(
               (group) => `
-                    <details class="location-group">
+                    <details class="location-group modern-group-card">
                         <summary>
-                            <span>
-                                <strong>🍽️ ${escapeHtml(group.name)}</strong>
-                                <span class="location-group-meta">${group.totalQty} plates sold across ${group.orders.length} orders · Revenue: ${money(group.totalAmount)}</span>
-                            </span>
-                            <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            <div class="mg-left">
+                                <strong class="mg-title">${escapeHtml(group.name)}</strong>
+                                <span class="mg-sub">${group.totalQty} sold · ${group.orders.length} order${group.orders.length === 1 ? "" : "s"}</span>
+                            </div>
+                            <div class="mg-right">
+                                <strong class="mg-amount">${money(group.totalAmount)}</strong>
+                                <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                            </div>
                         </summary>
                         <div class="location-group-orders">${group.orders.map(renderSingleOrderCard).join("")}</div>
                     </details>
@@ -7260,14 +7549,13 @@
                                 </span>
                                 <strong class="min-card-amount">₹${displayTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong>
                             </span>
-                            ${mismatchWarning}
+                            <span class="pur-card-cats-row">${catBadgesHtml}${mismatchWarning}</span>
                             <span class="min-card-footer">
                                 <span class="min-card-meta-left">
                                     <span class="min-card-time">${escapeHtml(formatDateTimeForDisplay(purchase[1]))}</span>
                                     ${itemCountLabel ? `<span class="min-card-count-pill">${itemCountLabel}</span>` : ""}
                                 </span>
                                 <span class="min-card-meta-right">
-                                    ${catBadgesHtml}
                                     ${chevronSvg}
                                 </span>
                             </span>
@@ -7291,34 +7579,62 @@
           return;
         }
         const groups = new Map();
+        const nowPur = new Date();
+        const todayPurDay = new Date(
+          nowPur.getFullYear(),
+          nowPur.getMonth(),
+          nowPur.getDate(),
+        ).getTime();
+        const isCatFiltered = currentPurchaseCategoryFilter !== "all";
         rows.forEach((entry) => {
           const parsed = parseSheetDate(entry.purchase[1]);
-          const key = !parsed
-            ? "Unknown date"
-            : currentPurchaseGrouping === "month"
-              ? parsed.toLocaleDateString("en-GB", {
-                  month: "long",
-                  year: "numeric",
-                })
-              : parsed.toLocaleDateString("en-GB", {
-                  day: "2-digit",
-                  month: "short",
-                  year: "numeric",
-                });
+          let key = "Unknown date";
+          if (parsed) {
+            if (currentPurchaseGrouping === "month") {
+              key = parsed.toLocaleDateString("en-GB", {
+                month: "long",
+                year: "numeric",
+              });
+            } else {
+              const pDay = new Date(
+                parsed.getFullYear(),
+                parsed.getMonth(),
+                parsed.getDate(),
+              ).getTime();
+              const diffDays = Math.round(
+                (todayPurDay - pDay) / (1000 * 60 * 60 * 24),
+              );
+              const dateLabel = parsed.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              });
+              if (diffDays === 0) key = `Today · ${dateLabel}`;
+              else if (diffDays === 1) key = `Yesterday · ${dateLabel}`;
+              else key = dateLabel;
+            }
+          }
           if (!groups.has(key)) groups.set(key, { key, entries: [], total: 0 });
           const group = groups.get(key);
           group.entries.push(entry);
-          group.total += Number(entry.purchase[2]) || 0;
+          const entryAmt =
+            isCatFiltered && entry.items.length
+              ? entry.items.reduce((s, it) => s + (Number(it[4]) || 0), 0)
+              : Number(entry.purchase[2]) || 0;
+          group.total += entryAmt;
         });
         container.innerHTML = [...groups.values()]
           .map(
-            (group) => `<details class="location-group">
+            (group) => `<details class="location-group modern-group-card">
                 <summary>
-                    <span>
-                        <strong>${currentPurchaseGrouping === "month" ? "🗓️" : "📅"} ${escapeHtml(group.key)}</strong>
-                        <span class="location-group-meta">${group.entries.length} purchases · Total ₹${group.total.toLocaleString("en-IN")}</span>
-                    </span>
-                    <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                    <div class="mg-left">
+                        <strong class="mg-title">${escapeHtml(group.key)}</strong>
+                        <span class="mg-sub">${group.entries.length} purchase${group.entries.length === 1 ? "" : "s"}</span>
+                    </div>
+                    <div class="mg-right">
+                        <strong class="mg-amount">${money(group.total)}</strong>
+                        <div class="modern-chevron">${ICONS.chevronSvg}</div>
+                    </div>
                 </summary>
                 <div class="location-group-orders">${group.entries.map(renderRecord).join("")}</div>
             </details>`,
