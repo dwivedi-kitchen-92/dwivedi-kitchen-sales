@@ -9868,12 +9868,24 @@
             throw new Error("Could not find 'Order Level' sheet in this file. Please upload a Zomato Settlement Report (.xlsx).");
           }
           const ws = wb.Sheets[sheetName];
+          // Zomato's exported .xlsx sets <dimension ref="A9:BI20"/> which makes SheetJS skip rows 1-8!
+          // Recompute !ref from A1 to the true max row/col so headers in Row 7 are always included.
+          const cellKeys = Object.keys(ws).filter((k) => !k.startsWith("!"));
+          if (cellKeys.length) {
+            let maxR = 0, maxC = 0;
+            cellKeys.forEach((k) => {
+              const dec = XLSX.utils.decode_cell(k);
+              if (dec.r > maxR) maxR = dec.r;
+              if (dec.c > maxC) maxC = dec.c;
+            });
+            ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: maxR, c: maxC } });
+          }
           const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
 
           // Dynamically locate the header row containing "Order ID"
           let headerIdx = -1;
-          for (let r = 0; r < Math.min(matrix.length, 20); r++) {
-            const rowStrs = (matrix[r] || []).map((c) => String(c || "").trim().toLowerCase());
+          for (let r = 0; r < Math.min(matrix.length, 25); r++) {
+            const rowStrs = (matrix[r] || []).map((c) => String(c || "").replace(/\s+/g, " ").trim().toLowerCase());
             if (rowStrs.includes("order id") && rowStrs.some((s) => s.includes("payout"))) {
               headerIdx = r;
               break;
